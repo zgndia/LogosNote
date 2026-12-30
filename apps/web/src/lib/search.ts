@@ -206,3 +206,10 @@ export async function generateAllEmbeddings(
 export function searchCurrentNotes(query: string, notes: Note[]): SearchResult[] {
     return query.trim() ? semanticSearch(query, notes) : [];
 }
+
+export function getEmptySearchMessage(query: string, locale: string): string {
+    if (query.trim()) {
+        return locale === "zh" ? "没有找到相关笔记" : "No matching notes";
+    }
+    return locale === "zh" ? "输入关键词搜索" : "Enter keywords to search";
+}

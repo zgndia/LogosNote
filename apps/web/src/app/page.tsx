@@ -15,7 +15,7 @@ import {
   cosineSimilarity,
 } from "@/lib/notes";
 import { generateEmbedding, askMyBrain, describeImage } from "@/lib/ai";
-import { searchCurrentNotes } from "@/lib/search";
+import { getEmptySearchMessage, searchCurrentNotes } from "@/lib/search";
 import { saveTextDraft } from "@/lib/draft";
 import SettingsModal from "@/components/SettingsModal";
 
@@ -516,13 +516,9 @@ export default function Home() {
                   </article>
                 ))}
               </div>
-            ) : searchQuery ? (
-              <p className="text-center text-secondary py-8">
-                {settings.locale === "zh" ? "没有找到相关笔记" : "No matching notes"}
-              </p>
             ) : (
               <p className="text-center text-secondary py-8">
-                {settings.locale === "zh" ? "输入关键词搜索" : "Enter keywords to search"}
+                {getEmptySearchMessage(searchQuery, settings.locale)}
               </p>
             )}
           </div>
